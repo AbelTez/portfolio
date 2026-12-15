@@ -1,22 +1,30 @@
 import { useState } from 'react';
+import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { portfolio } from '../data/portfolio';
+import { EASE_OUT_EXPO } from '../utils/stageMotion';
 import { BrandIcon } from './BrandIcon';
 
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, {
+    stiffness: 110,
+    damping: 28,
+    restDelta: 0.001,
+  });
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--border-hairline)] bg-[#0c1324]/85 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
+    <header className="sticky top-0 z-40 bg-[#080d1a]/80 backdrop-blur-xl">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
         <a
           href="#top"
           className="group flex items-center gap-2.5 text-[var(--text-ink)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
         >
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border-strong)] bg-white/[0.06] text-xs font-bold tracking-tight text-[var(--accent)] transition-colors group-hover:border-[var(--accent)] group-hover:bg-[var(--accent-soft)]">
+          <span className="chip inline-flex h-9 w-9 items-center justify-center rounded-xl font-display text-sm font-bold tracking-tight text-[var(--accent)]">
             {portfolio.profile.monogram}
           </span>
-          <span className="text-sm font-semibold tracking-tight">
+          <span className="text-sm font-bold tracking-tight">
             {portfolio.profile.name}
           </span>
         </a>
@@ -24,15 +32,19 @@ export function Navbar() {
         <div className="flex items-center gap-6">
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-6 md:flex"
+            className="hidden items-center gap-7 md:flex"
           >
             {portfolio.navigation.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
-                className="text-sm font-medium text-[var(--text-slate)] transition-colors hover:text-[var(--text-ink)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+                className="group relative font-mono text-[11px] font-medium tracking-[0.16em] text-[var(--text-slate)] uppercase transition-colors hover:text-[var(--text-ink)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
               >
                 {item.label}
+                <span
+                  aria-hidden="true"
+                  className="absolute -bottom-1.5 left-0 h-px w-full origin-left scale-x-0 bg-[var(--accent)] transition-transform duration-300 group-hover:scale-x-100"
+                />
               </a>
             ))}
           </nav>
@@ -42,7 +54,7 @@ export function Navbar() {
               href={portfolio.profile.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[var(--border-strong)] bg-white/[0.06] px-3 text-xs font-semibold text-[var(--text-ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+              className="chip inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-xs font-semibold text-[var(--text-ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
             >
               <BrandIcon name="resume" className="h-3.5 w-3.5" />
               <span>Resume</span>
@@ -57,7 +69,7 @@ export function Navbar() {
               aria-label={
                 mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'
               }
-              className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border-hairline)] bg-white/[0.05] text-[var(--text-slate)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] md:hidden"
+              className="chip inline-flex h-9 w-9 items-center justify-center rounded-full text-[var(--text-slate)] transition-colors hover:text-[var(--text-ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] md:hidden"
             >
               {mobileMenuOpen ? (
                 <X className="h-4 w-4" aria-hidden="true" />
@@ -69,27 +81,44 @@ export function Navbar() {
         </div>
       </div>
 
-      {mobileMenuOpen && (
-        <nav
-          id="mobile-nav-menu"
-          aria-label="Mobile navigation"
-          className="border-t border-[var(--border-hairline)] bg-[#10192e]/95 px-5 py-3 backdrop-blur-xl md:hidden"
-        >
-          <ul className="flex flex-col gap-1">
-            {portfolio.navigation.map((item) => (
-              <li key={item.href}>
-                <a
-                  href={item.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block rounded px-2 py-2 text-sm font-medium text-[var(--text-slate)] transition-colors hover:bg-white/[0.05] hover:text-[var(--text-ink)]"
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      )}
+      {/* Reading progress — a hairline of light instead of a hard border */}
+      <div
+        aria-hidden="true"
+        className="relative h-px w-full bg-gradient-to-r from-transparent via-[rgba(186,204,235,0.14)] to-transparent"
+      >
+        <motion.div
+          style={{ scaleX: progress }}
+          className="absolute inset-0 origin-left bg-gradient-to-r from-sky-400 via-[var(--accent)] to-indigo-400"
+        />
+      </div>
+
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.nav
+            id="mobile-nav-menu"
+            aria-label="Mobile navigation"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.35, ease: EASE_OUT_EXPO }}
+            className="overflow-hidden bg-[#0b1324]/95 backdrop-blur-xl md:hidden"
+          >
+            <ul className="flex flex-col gap-1 px-5 py-3">
+              {portfolio.navigation.map((item) => (
+                <li key={item.href}>
+                  <a
+                    href={item.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="block rounded-xl px-3 py-2.5 font-mono text-[11px] font-medium tracking-[0.16em] text-[var(--text-slate)] uppercase transition-colors hover:bg-white/[0.06] hover:text-[var(--text-ink)]"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

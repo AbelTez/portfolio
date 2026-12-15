@@ -18,7 +18,7 @@ export function renderTechnicalText(text: string): ReactNode {
       return (
         <code
           key={`${part}-${index}`}
-          className="break-words rounded border border-[var(--border-hairline)] bg-white/[0.05] px-1.5 py-0.5 font-mono text-[0.84em] text-[var(--accent)]"
+          className="chip rounded-md px-1.5 py-0.5 font-mono text-[0.84em] break-words text-[var(--accent)]"
         >
           {part}
         </code>

@@ -91,10 +91,10 @@ export function ScreenshotLightbox({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 14 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-xl border border-[var(--border-strong)] bg-[#10192e] shadow-2xl"
+            className="relative z-10 flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl bg-[#0d1527] shadow-[0_40px_120px_-30px_rgba(0,0,0,0.9)]"
           >
             {/* Header */}
-            <div className="flex items-center justify-between gap-4 border-b border-[var(--border-hairline)] px-4 py-3.5 sm:px-6">
+            <div className="flex items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
                   {badge && (
@@ -121,7 +121,7 @@ export function ScreenshotLightbox({
                 type="button"
                 onClick={onClose}
                 aria-label="Close full-size screenshot view"
-                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[var(--border-hairline)] bg-white/[0.05] text-[var(--text-slate)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                className="inline-flex h-8 w-8 shrink-0 items-center justify-center chip rounded-full text-[var(--text-slate)] transition-colors hover:text-[var(--text-ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -139,7 +139,7 @@ export function ScreenshotLightbox({
                     );
                   }}
                   aria-label="Previous screenshot"
-                  className="absolute left-3 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[#10192e]/90 text-[var(--text-ink)] backdrop-blur-md transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                  className="absolute left-3 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#0d1527]/90 text-[var(--text-ink)] shadow-lg backdrop-blur-md transition-colors hover:text-[var(--accent)]"
                 >
                   <ChevronLeft className="h-5 w-5" aria-hidden="true" />
                 </button>
@@ -154,7 +154,7 @@ export function ScreenshotLightbox({
                   src={activeShot.src}
                   alt={activeShot.alt}
                   onError={() => setImgError(true)}
-                  className="max-h-[60vh] w-auto rounded-md border border-[var(--border-hairline)] object-contain shadow-xl"
+                  className="max-h-[60vh] w-auto rounded-xl object-contain shadow-2xl"
                 />
               )}
 
@@ -166,7 +166,7 @@ export function ScreenshotLightbox({
                     setCurrentIndex((i) => (i + 1) % screenshots.length);
                   }}
                   aria-label="Next screenshot"
-                  className="absolute right-3 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[#10192e]/90 text-[var(--text-ink)] backdrop-blur-md transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                  className="absolute right-3 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#0d1527]/90 text-[var(--text-ink)] shadow-lg backdrop-blur-md transition-colors hover:text-[var(--accent)]"
                 >
                   <ChevronRight className="h-5 w-5" aria-hidden="true" />
                 </button>
@@ -174,7 +174,7 @@ export function ScreenshotLightbox({
             </div>
 
             {/* Caption & Thumbnail Strip */}
-            <div className="space-y-3 border-t border-[var(--border-hairline)] bg-[#0c1324] px-4 py-4 sm:px-6">
+            <div className="space-y-3 bg-[#080d1a]/85 px-4 py-4 sm:px-6">
               <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
                 <p className="text-sm text-slate-200">
                   <span className="mr-2 font-semibold text-[var(--accent)]">
@@ -191,7 +191,7 @@ export function ScreenshotLightbox({
                         href={link.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-strong)] bg-white/[0.05] px-3 py-1.5 text-xs font-semibold text-[var(--text-ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                        className="inline-flex items-center gap-1.5 chip rounded-full px-3.5 py-1.5 text-xs font-semibold text-[var(--text-ink)] transition-colors hover:text-[var(--accent)]"
                       >
                         <BrandIcon
                           name={link.kind === 'github' ? 'github' : 'live'}
@@ -215,10 +215,10 @@ export function ScreenshotLightbox({
                         setImgError(false);
                         setCurrentIndex(idx);
                       }}
-                      className={`shrink-0 overflow-hidden rounded border transition-all ${
+                      className={`shrink-0 overflow-hidden rounded-lg transition-all duration-300 ${
                         idx === currentIndex
-                          ? 'border-[var(--accent)] ring-1 ring-[var(--accent)]'
-                          : 'border-[var(--border-hairline)] opacity-60 hover:opacity-100'
+                          ? 'ring-2 ring-[var(--accent)]'
+                          : 'opacity-50 hover:opacity-100'
                       }`}
                     >
                       <img

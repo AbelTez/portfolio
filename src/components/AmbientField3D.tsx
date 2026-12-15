@@ -1,20 +1,61 @@
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 
+/**
+ * A bold star sprite: a hot core plus four diffraction spikes, the way a bright
+ * star reads through a lens. Far more assertive than a soft round blob.
+ */
 function createStarSpriteTexture(): THREE.CanvasTexture | null {
+  const size = 128;
   const canvas = document.createElement('canvas');
-  canvas.width = 64;
-  canvas.height = 64;
+  canvas.width = size;
+  canvas.height = size;
   const ctx = canvas.getContext('2d');
   if (!ctx) return null;
 
-  const grad = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
-  grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
-  grad.addColorStop(0.25, 'rgba(219, 234, 254, 0.92)');
-  grad.addColorStop(0.55, 'rgba(147, 197, 253, 0.35)');
-  grad.addColorStop(1, 'rgba(147, 197, 253, 0)');
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, 64, 64);
+  const c = size / 2;
+  ctx.globalCompositeOperation = 'lighter';
+
+  // Outer halo
+  const halo = ctx.createRadialGradient(c, c, 0, c, c, c);
+  halo.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
+  halo.addColorStop(0.14, 'rgba(226, 240, 255, 0.55)');
+  halo.addColorStop(0.42, 'rgba(147, 197, 253, 0.16)');
+  halo.addColorStop(1, 'rgba(147, 197, 253, 0)');
+  ctx.fillStyle = halo;
+  ctx.fillRect(0, 0, size, size);
+
+  // Four-point diffraction spikes
+  const drawSpike = (rotation: number, length: number, width: number) => {
+    ctx.save();
+    ctx.translate(c, c);
+    ctx.rotate(rotation);
+    const spike = ctx.createLinearGradient(-length, 0, length, 0);
+    spike.addColorStop(0, 'rgba(191, 219, 254, 0)');
+    spike.addColorStop(0.5, 'rgba(255, 255, 255, 0.9)');
+    spike.addColorStop(1, 'rgba(191, 219, 254, 0)');
+    ctx.fillStyle = spike;
+    ctx.beginPath();
+    ctx.moveTo(-length, 0);
+    ctx.lineTo(0, -width);
+    ctx.lineTo(length, 0);
+    ctx.lineTo(0, width);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  };
+
+  drawSpike(0, c * 0.96, c * 0.055);
+  drawSpike(Math.PI / 2, c * 0.96, c * 0.055);
+  drawSpike(Math.PI / 4, c * 0.46, c * 0.03);
+  drawSpike(-Math.PI / 4, c * 0.46, c * 0.03);
+
+  // Hot core on top
+  const core = ctx.createRadialGradient(c, c, 0, c, c, c * 0.14);
+  core.addColorStop(0, 'rgba(255, 255, 255, 1)');
+  core.addColorStop(1, 'rgba(255, 255, 255, 0)');
+  ctx.fillStyle = core;
+  ctx.fillRect(0, 0, size, size);
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.needsUpdate = true;
@@ -22,7 +63,8 @@ function createStarSpriteTexture(): THREE.CanvasTexture | null {
 }
 
 /**
- * Full-viewport atmospheric starfield with bold moving stars and soft cosmic illumination.
+ * Full-viewport starfield: three depth layers of bold, drifting, twinkling
+ * stars behind the whole page.
  */
 export function AmbientField3D() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -62,7 +104,6 @@ export function AmbientField3D() {
 
     const spriteTex = createStarSpriteTexture();
 
-    // Two star layers for strong depth perception
     const makeLayer = (
       count: number,
       size: number,
@@ -78,6 +119,7 @@ export function AmbientField3D() {
         new THREE.Color('#dbeafe'),
         new THREE.Color('#93c5fd'),
         new THREE.Color('#c7d2fe'),
+        new THREE.Color('#fde68a'),
       ];
 
       for (let i = 0; i < count; i++) {
@@ -87,10 +129,12 @@ export function AmbientField3D() {
         pos[i3 + 1] = (Math.random() - 0.5) * 28;
         pos[i3 + 2] = (Math.random() - 0.5) * zRange - 2;
 
-        vel[i2] = (Math.random() - 0.5) * 0.28;
-        vel[i2 + 1] = Math.random() * 0.45 + 0.12; // steady upward/forward drift
+        vel[i2] = (Math.random() - 0.5) * 0.3;
+        vel[i2 + 1] = Math.random() * 0.46 + 0.14; // steady upward drift
 
-        const c = palette[Math.floor(Math.random() * palette.length)];
+        // Warm stars stay rare so the field reads cool overall
+        const pick = Math.random() < 0.08 ? 4 : Math.floor(Math.random() * 4);
+        const c = palette[pick];
         col[i3] = c.r;
         col[i3 + 1] = c.g;
         col[i3 + 2] = c.b;
@@ -112,11 +156,19 @@ export function AmbientField3D() {
 
       const points = new THREE.Points(geo, mat);
       scene.add(points);
-      return { geo, mat, points, pos, vel, count };
+      return { geo, mat, points, pos, vel, count, baseSize: size };
     };
 
-    const farLayer = makeLayer(isMobile ? 140 : 340, isMobile ? 0.16 : 0.15, 0.78, 18);
-    const brightLayer = makeLayer(isMobile ? 45 : 120, isMobile ? 0.28 : 0.26, 0.95, 12);
+    // Three layers: dense dust, mid field, and a few unmistakably bold stars.
+    const farLayer = makeLayer(isMobile ? 150 : 360, isMobile ? 0.2 : 0.19, 0.72, 18);
+    const midLayer = makeLayer(isMobile ? 60 : 150, isMobile ? 0.42 : 0.4, 0.9, 13);
+    const boldLayer = makeLayer(isMobile ? 18 : 42, isMobile ? 0.9 : 0.98, 1, 9);
+
+    const layers = [
+      { layer: farLayer, speed: 0.7, twinkle: 0.06, phase: 0 },
+      { layer: midLayer, speed: 1.05, twinkle: 0.1, phase: 1.7 },
+      { layer: boldLayer, speed: 1.35, twinkle: 0.16, phase: 3.4 },
+    ];
 
     const target = { x: 0, y: 0 };
     const current = { x: 0, y: 0 };
@@ -160,7 +212,7 @@ export function AmbientField3D() {
         const i2 = i * 2;
         arr[i3] += layer.vel[i2] * dt * speedScale;
         arr[i3 + 1] += layer.vel[i2 + 1] * dt * speedScale;
-        arr[i3 + 2] += dt * 0.45 * speedScale;
+        arr[i3 + 2] += dt * 0.42 * speedScale;
 
         if (arr[i3 + 1] > 14) arr[i3 + 1] = -14;
         if (arr[i3] > 21) arr[i3] = -21;
@@ -173,21 +225,25 @@ export function AmbientField3D() {
     const animate = () => {
       if (!renderer) return;
       const dt = Math.min(clock.getDelta(), 0.05);
+      const elapsed = clock.elapsedTime;
 
       current.x += (target.x - current.x) * 0.04;
       current.y += (target.y - current.y) * 0.04;
 
-      if (!prefersReducedMotion) {
-        stepLayer(farLayer, dt, 0.75);
-        stepLayer(brightLayer, dt, 1.15);
-      }
-
       const scrollShift = Math.min(scrollY / 2400, 1);
-      farLayer.points.rotation.y = current.x * 0.06;
-      farLayer.points.rotation.x = -current.y * 0.04 + scrollShift * 0.16;
 
-      brightLayer.points.rotation.y = current.x * 0.1;
-      brightLayer.points.rotation.x = -current.y * 0.07 + scrollShift * 0.24;
+      layers.forEach(({ layer, speed, twinkle, phase }, idx) => {
+        if (!prefersReducedMotion) {
+          stepLayer(layer, dt, speed);
+          // Breathing size per layer reads as a slow collective twinkle.
+          layer.mat.size =
+            layer.baseSize * (1 + Math.sin(elapsed * 0.9 + phase) * twinkle);
+        }
+        const depth = 0.05 + idx * 0.035;
+        layer.points.rotation.y = current.x * depth;
+        layer.points.rotation.x =
+          -current.y * depth * 0.72 + scrollShift * (0.14 + idx * 0.05);
+      });
 
       renderer.render(scene, camera);
 
@@ -215,10 +271,10 @@ export function AmbientField3D() {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
       document.removeEventListener('visibilitychange', onVisibility);
-      farLayer.geo.dispose();
-      farLayer.mat.dispose();
-      brightLayer.geo.dispose();
-      brightLayer.mat.dispose();
+      layers.forEach(({ layer }) => {
+        layer.geo.dispose();
+        layer.mat.dispose();
+      });
       spriteTex?.dispose();
       if (renderer) {
         renderer.dispose();
@@ -235,9 +291,9 @@ export function AmbientField3D() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
     >
-      {/* Lighter celestial slate-indigo lighting */}
-      <div className="absolute -left-1/4 -top-1/4 h-[780px] w-[780px] rounded-full bg-blue-600/20 blur-[170px]" />
-      <div className="absolute -right-1/4 top-1/4 h-[680px] w-[680px] rounded-full bg-indigo-500/20 blur-[170px]" />
+      {/* Soft cosmic illumination behind the stars */}
+      <div className="absolute -top-1/4 -left-1/4 h-[780px] w-[780px] rounded-full bg-blue-600/20 blur-[170px]" />
+      <div className="absolute top-1/4 -right-1/4 h-[680px] w-[680px] rounded-full bg-indigo-500/20 blur-[170px]" />
       <div className="absolute bottom-0 left-1/3 h-[560px] w-[560px] rounded-full bg-sky-500/12 blur-[170px]" />
     </div>
   );

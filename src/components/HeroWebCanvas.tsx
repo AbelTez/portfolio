@@ -41,8 +41,8 @@ export function HeroWebCanvas() {
     const camera = new THREE.PerspectiveCamera(46, width / height, 0.1, 100);
     camera.position.set(0, 0, 10.5);
 
-    const nodeCount = isMobile ? 28 : 48;
-    const maxConnectDistance = isMobile ? 2.6 : 2.55;
+    const nodeCount = isMobile ? 34 : 62;
+    const maxConnectDistance = isMobile ? 2.7 : 2.5;
     const spreadX = 6.2;
     const spreadY = 4.6;
     const spreadZ = 3.8;
@@ -68,7 +68,7 @@ export function HeroWebCanvas() {
     );
     const pointsMat = new THREE.PointsMaterial({
       color: 0x93c5fd,
-      size: isMobile ? 0.14 : 0.13,
+      size: isMobile ? 0.17 : 0.16,
       transparent: true,
       opacity: 0.92,
     });
@@ -91,7 +91,7 @@ export function HeroWebCanvas() {
     const linesMat = new THREE.LineBasicMaterial({
       vertexColors: true,
       transparent: true,
-      opacity: 0.55,
+      opacity: 0.72,
       blending: THREE.AdditiveBlending,
     });
     const linesMesh = new THREE.LineSegments(linesGeo, linesMat);
@@ -241,7 +241,7 @@ export function HeroWebCanvas() {
     <div
       ref={hostRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-hidden opacity-85"
+      className="pointer-events-none absolute inset-0 overflow-hidden opacity-100"
     />
   );
 }

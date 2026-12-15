@@ -1,5 +1,6 @@
 # Dependencies
-node_modules/
+# No trailing slash: also ignores a node_modules symlink (used by worktrees).
+node_modules
 .pnp/
 .pnp.js
 
@@ -49,5 +50,8 @@ Thumbs.db
 *.tsbuildinfo
 
 # Local working files
-screenshots/
+# Leading slash matters: this is the root scratch folder of raw captures only.
+# Without it the pattern would also swallow public/screenshots/, which holds
+# the site's actual image assets.
+/screenshots/
 .claude/worktrees/
