@@ -1,0 +1,76 @@
+# Abel Tezare
+
+> Backend-Focused Full-Stack Developer & Applied AI/ML Engineer based in Addis Ababa, Ethiopia (UTC+3). Specializing in production APIs, financial-integrity data systems, database invariants, deterministic policy design, and leakage-free machine learning pipelines.
+
+## Identity & Direct Links
+- **Name:** Abel Tezare
+- **Role:** Backend-Focused Full-Stack Developer & Applied AI/ML Engineer
+- **Location:** Addis Ababa, Ethiopia (UTC+3) — open to full-time local or global remote roles
+- **Email:** abeltezare12@gmail.com
+- **Phone:** +251 994 333 127
+- **GitHub:** https://github.com/AbelTez
+- **LinkedIn:** https://www.linkedin.com/in/abel-tezare-52a175321
+- **Portfolio:** https://abel-folio-abeltezare12-9604s-projects.vercel.app
+- **Resume PDF:** https://abel-folio-abeltezare12-9604s-projects.vercel.app/cv.pdf
+
+## Key Verified Metrics
+- **Audio ML Platform:** 500+ hours of audio collected across Amharic, Afan Oromo, and Tigrigna (Leyu Data Collection Platform at Gheero)
+- **Live Production Users:** 6,500+ users across Kebkab Events Platform (5,000+ subscribers) and Ava Luxury Event Planning System (1,500+ users), plus ~50 active APK testers for SMS Insight
+- **Automated Verification:** 900+ automated tests across flagship systems (380 Leyu decision engines, 416 SMS Insight, 61 Trade Wave + Testcontainers invariants, 43 EthioReferral Linkage)
+
+## Professional Experience
+
+### Gheero (https://gheero.et/) — AI/ML Intern and Former Resident (Part-Time)
+- **Period:** July 2026 to Present · Addis Ababa, Ethiopia
+- Selected in the top 5 of all residents after a 2-month technical evaluation.
+- **Leyu Data Collection Platform:** Architected and deployed two isolated production decision engines (`POST /v1/batch/recommend` for contributor dynamic batch sizing and `POST /v1/review/recommend` for reviewer dispatch) behind a unified FastAPI gateway with 380 automated tests and strict cross-engine import isolation.
+- Replaced static thresholds with continuous deterministic sizing policies bounded by hard operational constraints, paired with learned risk ceilings (Logistic L2 on 8,358 production rows; LightGBM monotone across 33,159 rows / 1,285 dispatch bursts) failing closed to `heuristic_fallback` with 24/24 (contributor) and 25/25 (reviewer) serving-to-training feature parity.
+- Engineered a gated Phase-0 data pipeline with chronological group-snapped splits, censoring filters, leakage quarantine, removal of misleading duration estimates and tautological deadline badges, two-sided reviewer calibration, and queue-depth bounds.
+- Led teams on selected projects and contributed to 6+ applied AI/ML projects (job matching, recommendations, task allocation, overdue prediction, RAG learning workflows, efficient AI research, Amharic tokenization).
+
+### E Receipt Software Technology PLC — Full Stack Software Developer and EIMS Technical Lead (Part-Time)
+- **Period:** June 2026 to Present · Addis Ababa, Ethiopia
+- **EIMS Demonstration:** https://app.ereceiptet.com/
+- Integrated EIMS with Ethiopia's e-invoicing system (secure authentication, single and bulk invoice submission, validation, callback workflows).
+- Built backend APIs and encrypted financial workflows using TypeScript, Node.js, Express, PostgreSQL, Firebase Functions, and Firestore.
+- Developed an AI-powered business operations platform integrating five mini-ERP verticals: general business, insurance, cafe, SACCO, and construction.
+- Managed self-hosted server setup, containerized services, automated testing, deployment, and monitoring.
+
+### Digital Madia — Lead Software Engineer
+- **Period:** January 2025 to December 2025 · Addis Ababa, Ethiopia
+- Delivered client software end to end, owning system architecture, backend APIs, relational databases, authentication, authorization, and production deployments.
+
+## Selected Systems & Open Source
+
+1. **SMS Insight: Offline-First Financial Intelligence App** (Open Source · https://github.com/AbelTez/sms-insight)
+   - Flutter, Dart (16,300+ lines), Kotlin `BroadcastReceiver`, Drift/SQLite, Riverpod 3. Provenance-before-parsing trust model across 7 Ethiopian bank/telecom providers, `ROW_NUMBER()` window-function queries, PRAGMA-checked migrations v1–10, constant-time salted SHA-256 app lock, 416 tests across 45 files, ~50 active beta testers.
+2. **EthioReferral Linkage: Patient Referral Coordination** (In Development · https://github.com/AbelTez/ethio-referal)
+   - TypeScript, NestJS (20+ modules), Next.js, PostgreSQL, Prisma. Dashboards for 8 roles, facility-level PostgreSQL RLS, transactional outbox, row-level locking, 43 automated tests.
+3. **SIP AND SLEEP: Cross-Border Consignment Logistics Platform** (In Development)
+   - React 19, TypeScript, Vite, Tailwind CSS, Supabase, pnpm Monorepo. Owner Console and Operations App sharing unified TypeScript domain and PostgreSQL RLS isolation for Dubai-to-Addis Ababa duty-free consignment tracking and Pay-on-Delivery settlement.
+4. **Rabbit: Three-Sided Marketplace & Escrow Platform** (Full-Stack Showcase)
+   - Three commerce flows (Cart & Escrow, Negotiable Classifieds, Bookable Local Services), EN/Amharic i18n, USD/ETB switching, structured direct-message Escrow offers, and a 3-stream admin revenue & inventory console.
+5. **Ava Luxury Event Planning System** (Production · https://avaluxuryevents.com)
+   - Full-stack business operations platform serving 1,500+ users across customer, booking, package, payment receipt review, and calendar availability workflows.
+6. **Kebkab Events Platform** (Production · https://kebkabevents.com)
+   - React, TypeScript, Express.js, Prisma, PostgreSQL. Serving 5,000+ subscribers with RBAC, payment verification, and audit logging.
+7. **Leyu Decision Engines** (Production · https://gheero.et/)
+   - Isolated FastAPI decision engines (`POST /v1/batch/recommend`, `POST /v1/review/recommend`), deterministic policies + Logistic L2 & monotone LightGBM risk ceilings, fail-closed `heuristic_fallback`, 380 automated tests.
+8. **Trade Wave: Exactly-Once Payment Confirmation and Double-Entry Ledger** (Open Source · https://github.com/AbelTez/tradewave)
+   - Go, PostgreSQL, sqlc. `int64/BIGINT` minor units (santim), append-only ledger triggers (`BEFORE UPDATE OR DELETE OR TRUNCATE`), deferred zero-sum constraints, SHA-256 callback deduplication, atomic single-transaction commits, widening-ladder poller, 61 unit tests + Testcontainers invariant checks.
+9. **CareerPilot: Human-in-the-Loop AI Career Co-Pilot** (Open Source · https://github.com/AbelTez/careerpilot)
+   - Next.js 15, FastAPI, PostgreSQL + pgvector (HNSW), Redis/arq, Ollama, Playwright, n8n. Hash-invalidated human approval, three-stage claim verification, PostgreSQL RLS isolation tests, Alembic schema-drift CI gates, HMAC-signed webhooks.
+10. **Ethio Speech AI: Document-Grounded Amharic Voice Assistant** (Open Source · https://github.com/AbelTez/ethio-speech-ai)
+    - Self-hosted Amharic ASR, source-grounded RAG across 41 documents and 1,590 records with traceable citations, quantized LLM inference, and TTS running on a single NVIDIA T4 GPU.
+
+## Education & Leadership
+- **Education:** Addis Ababa University — B.Sc. Software Engineering (Graduate, 3.85 GPA), Addis Ababa, Ethiopia.
+- **Leadership & Achievements:** Top 5 Resident Selection (Gheero); University Council President; The African I Know AI Camp.
+
+## Core Technical Stack
+- **Languages:** Python, TypeScript, JavaScript, Go, Dart, SQL, Kotlin, Java, C++
+- **Backend & APIs:** Node.js, Express.js, NestJS, FastAPI, REST APIs, OpenAPI, sqlc, Prisma, Alembic, arq, Playwright, n8n, Firebase Cloud Functions
+- **AI & ML:** Applied ML, Predictive Modeling, Calibration & Evaluation, RAG, LLM Integration, Ollama, Speech AI, NLP, scikit-learn, LightGBM, PyTorch, Pandas, pgvector
+- **Frontend & Mobile:** React, Next.js, Vite, Tailwind CSS, Flutter, Riverpod, go_router, Drift
+- **Databases:** PostgreSQL (RLS, Triggers, Window Functions), SQLite (WAL), Prisma, Cloud Firestore, MySQL, MongoDB, Supabase, Redis
+- **Infrastructure & Security:** Linux, Docker, Self-Hosting, Git, GitHub Actions, CI/CD, Keycloak, OIDC, JWT, Automated Testing, Firebase Authentication, Firebase Security Rules, Firebase Emulator Suite

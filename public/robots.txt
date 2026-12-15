@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://abel-folio-abeltezare12-9604s-projects.vercel.app/sitemap.xml
