@@ -30,7 +30,7 @@ export function App() {
             never brightens up behind the lower sections. */}
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed inset-0 z-[1] bg-[#080d1a]/62"
+          className="pointer-events-none fixed inset-0 z-[1] bg-[#080d1a]/52"
         />
 
         <a

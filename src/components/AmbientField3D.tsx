@@ -161,9 +161,9 @@ export function AmbientField3D() {
 
     // A sparse field: a little dust, a thin mid layer, and a handful of bold
     // stars. Kept dim so the backdrop stays as dark as the hero throughout.
-    const farLayer = makeLayer(isMobile ? 55 : 120, isMobile ? 0.18 : 0.17, 0.34, 18);
-    const midLayer = makeLayer(isMobile ? 22 : 48, isMobile ? 0.36 : 0.34, 0.44, 13);
-    const boldLayer = makeLayer(isMobile ? 7 : 14, isMobile ? 0.76 : 0.82, 0.58, 9);
+    const farLayer = makeLayer(isMobile ? 85 : 185, isMobile ? 0.18 : 0.17, 0.46, 18);
+    const midLayer = makeLayer(isMobile ? 34 : 72, isMobile ? 0.36 : 0.34, 0.58, 13);
+    const boldLayer = makeLayer(isMobile ? 11 : 22, isMobile ? 0.76 : 0.82, 0.72, 9);
 
     const layers = [
       { layer: farLayer, speed: 0.7, twinkle: 0.06, phase: 0 },
@@ -294,9 +294,9 @@ export function AmbientField3D() {
     >
       {/* Soft cosmic illumination behind the stars — kept dim so body copy
           never has to fight a bright, blurred wash behind it. */}
-      <div className="absolute -top-1/4 -left-1/4 h-[780px] w-[780px] rounded-full bg-blue-600/6 blur-[200px]" />
-      <div className="absolute top-1/4 -right-1/4 h-[680px] w-[680px] rounded-full bg-indigo-500/6 blur-[200px]" />
-      <div className="absolute bottom-0 left-1/3 h-[560px] w-[560px] rounded-full bg-sky-500/4 blur-[200px]" />
+      <div className="absolute -top-1/4 -left-1/4 h-[780px] w-[780px] rounded-full bg-blue-600/9 blur-[200px]" />
+      <div className="absolute top-1/4 -right-1/4 h-[680px] w-[680px] rounded-full bg-indigo-500/9 blur-[200px]" />
+      <div className="absolute bottom-0 left-1/3 h-[560px] w-[560px] rounded-full bg-sky-500/6 blur-[200px]" />
     </div>
   );
 }
