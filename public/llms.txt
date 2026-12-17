@@ -48,7 +48,7 @@
    - TypeScript, NestJS (20+ modules), Next.js, PostgreSQL, Prisma. Dashboards for 8 roles, facility-level PostgreSQL RLS, transactional outbox, row-level locking, 43 automated tests.
 3. **SIP AND SLEEP: Cross-Border Consignment Logistics Platform** (In Development)
    - React 19, TypeScript, Vite, Tailwind CSS, Supabase, pnpm Monorepo. Owner Console and Operations App sharing unified TypeScript domain and PostgreSQL RLS isolation for Dubai-to-Addis Ababa duty-free consignment tracking and Pay-on-Delivery settlement.
-4. **Rabbit: Three-Sided Marketplace & Escrow Platform** (Full-Stack Showcase)
+4. **Rabbit: Three-Sided Marketplace & Escrow Platform** (Full-Stack Showcase · https://rabbit-marketplace.vercel.app)
    - Three commerce flows (Cart & Escrow, Negotiable Classifieds, Bookable Local Services), EN/Amharic i18n, USD/ETB switching, structured direct-message Escrow offers, and a 3-stream admin revenue & inventory console.
 5. **Ava Luxury Event Planning System** (Production · https://avaluxuryevents.com)
    - Full-stack business operations platform serving 1,500+ users across customer, booking, package, payment receipt review, and calendar availability workflows.

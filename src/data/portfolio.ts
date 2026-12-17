@@ -671,7 +671,13 @@ export const portfolio: PortfolioData = {
         '3-Stream Admin Console',
         'i18n (EN / አማ)',
       ],
-      links: [],
+      links: [
+        {
+          label: 'Live Site',
+          url: 'https://rabbit-marketplace.vercel.app',
+          kind: 'live',
+        },
+      ],
       isFlagship: false,
       screenshots: [
         {
