@@ -20,7 +20,7 @@ export function EducationSection() {
         headingId="education-heading"
       />
 
-      <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-5">
+      <div className="mt-10 grid grid-cols-1 items-start gap-8 md:grid-cols-5">
         <motion.div
           initial={{ opacity: 0, x: -40, filter: 'blur(10px)' }}
           whileInView={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
@@ -46,12 +46,6 @@ export function EducationSection() {
           </p>
 
           <dl className="mt-6 space-y-3 text-xs">
-            <div className="flex items-center justify-between gap-2">
-              <dt className="text-[var(--text-slate)]">Academic Standing</dt>
-              <dd className="font-mono font-semibold text-emerald-300 tabular-nums">
-                {education.gpa}
-              </dd>
-            </div>
             <div className="flex items-center justify-between gap-2">
               <dt className="text-[var(--text-slate)]">Location</dt>
               <dd className="text-slate-200">{education.location}</dd>

@@ -291,10 +291,11 @@ export function AmbientField3D() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
     >
-      {/* Soft cosmic illumination behind the stars */}
-      <div className="absolute -top-1/4 -left-1/4 h-[780px] w-[780px] rounded-full bg-blue-600/20 blur-[170px]" />
-      <div className="absolute top-1/4 -right-1/4 h-[680px] w-[680px] rounded-full bg-indigo-500/20 blur-[170px]" />
-      <div className="absolute bottom-0 left-1/3 h-[560px] w-[560px] rounded-full bg-sky-500/12 blur-[170px]" />
+      {/* Soft cosmic illumination behind the stars — kept dim so body copy
+          never has to fight a bright, blurred wash behind it. */}
+      <div className="absolute -top-1/4 -left-1/4 h-[780px] w-[780px] rounded-full bg-blue-600/10 blur-[190px]" />
+      <div className="absolute top-1/4 -right-1/4 h-[680px] w-[680px] rounded-full bg-indigo-500/10 blur-[190px]" />
+      <div className="absolute bottom-0 left-1/3 h-[560px] w-[560px] rounded-full bg-sky-500/6 blur-[190px]" />
     </div>
   );
 }

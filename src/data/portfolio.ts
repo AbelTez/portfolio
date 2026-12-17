@@ -78,7 +78,6 @@ export interface SkillGroup {
 export interface EducationEntry {
   institution: string;
   degree: string;
-  gpa: string;
   status: string;
   location: string;
 }
@@ -473,6 +472,11 @@ export const portfolio: PortfolioData = {
       stack: ['TypeScript', 'NestJS', 'Next.js', 'PostgreSQL', 'Prisma'],
       links: [
         {
+          label: 'Live Site',
+          url: 'https://ethio-referral-linkage.vercel.app/home',
+          kind: 'live',
+        },
+        {
           label: 'GitHub',
           url: 'https://github.com/AbelTez/ethio-referal',
           kind: 'github',
@@ -800,7 +804,6 @@ export const portfolio: PortfolioData = {
   education: {
     institution: 'Addis Ababa University',
     degree: 'B.Sc. Software Engineering',
-    gpa: '3.85 GPA',
     status: 'Graduate',
     location: 'Addis Ababa, Ethiopia',
   },

@@ -241,7 +241,7 @@ export function HeroWebCanvas() {
     <div
       ref={hostRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-hidden opacity-100"
+      className="pointer-events-none absolute inset-0 overflow-hidden opacity-70"
     />
   );
 }

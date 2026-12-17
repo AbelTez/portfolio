@@ -64,7 +64,7 @@
     - Self-hosted Amharic ASR, source-grounded RAG across 41 documents and 1,590 records with traceable citations, quantized LLM inference, and TTS running on a single NVIDIA T4 GPU.
 
 ## Education & Leadership
-- **Education:** Addis Ababa University — B.Sc. Software Engineering (Graduate, 3.85 GPA), Addis Ababa, Ethiopia.
+- **Education:** Addis Ababa University — B.Sc. Software Engineering (Graduate), Addis Ababa, Ethiopia.
 - **Leadership & Achievements:** Top 5 Resident Selection (Gheero); University Council President; The African I Know AI Camp.
 
 ## Core Technical Stack

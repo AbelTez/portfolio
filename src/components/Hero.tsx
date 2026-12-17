@@ -56,7 +56,7 @@ export function Hero() {
         </Suspense>
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#080d1a]/92 via-[#080d1a]/55 to-transparent"
+          className="absolute inset-0 bg-gradient-to-r from-[#080d1a]/97 via-[#080d1a]/82 to-transparent"
         />
       </div>
 

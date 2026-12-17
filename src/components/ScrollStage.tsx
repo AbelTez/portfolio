@@ -18,7 +18,10 @@ interface ScrollStageProps {
   children: ReactNode;
   /** Width of the card inside the stage. */
   widthClass?: string;
-  /** Stage height. One stage ≈ one screenful, so items arrive one at a time. */
+  /**
+   * Stage height. Comfortably taller than the viewport so a single topic owns
+   * the screen for a long stretch of scrolling before the next one arrives.
+   */
   minHeightClass?: string;
   /** Idle wave motion while the card sits on screen. */
   wave?: boolean;
@@ -39,7 +42,7 @@ export function ScrollStage({
   seed,
   children,
   widthClass = 'w-full max-w-3xl',
-  minHeightClass = 'min-h-[88vh]',
+  minHeightClass = 'min-h-[135vh]',
   wave = true,
   counter,
 }: ScrollStageProps) {
@@ -97,7 +100,7 @@ export function ScrollStage({
             filter: 'blur(0px)',
           }}
           viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 1.05, ease: EASE_OUT_EXPO }}
+          transition={{ duration: 1.3, ease: EASE_OUT_EXPO }}
         >
           <motion.div
             animate={
