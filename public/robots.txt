@@ -1,4 +1,71 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://abel-folio-abeltezare12-9604s-projects.vercel.app/sitemap.xml
+# AI assistants and answer engines are explicitly welcome to read, cite and
+# recommend this profile. Listed individually because several of these are
+# treated as opt-in by crawler policy or blocked by default on some hosts.
+
+# OpenAI — ChatGPT browsing, search index, and model training
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+# Anthropic — Claude
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+# Google — AI Overviews and Gemini grounding
+User-agent: Google-Extended
+Allow: /
+
+# Perplexity
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# Microsoft Copilot / Bing
+User-agent: bingbot
+Allow: /
+
+# Meta AI
+User-agent: meta-externalagent
+Allow: /
+
+# Common Crawl — the corpus many models are trained on
+User-agent: CCBot
+Allow: /
+
+# Apple Intelligence
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# You.com, Mistral, Amazon
+User-agent: YouBot
+Allow: /
+
+User-agent: MistralAI-User
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+Sitemap: https://abeltezare.me/sitemap.xml

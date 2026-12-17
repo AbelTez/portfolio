@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://abel-folio-abeltezare12-9604s-projects.vercel.app/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <loc>https://abeltezare.me/</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://abel-folio-abeltezare12-9604s-projects.vercel.app/cv.pdf</loc>
-    <lastmod>2026-12-15</lastmod>
+    <loc>https://abeltezare.me/cv.pdf</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://abel-folio-abeltezare12-9604s-projects.vercel.app/llms.txt</loc>
-    <lastmod>2026-12-15</lastmod>
+    <loc>https://abeltezare.me/llms.txt</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

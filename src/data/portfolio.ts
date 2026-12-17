@@ -128,7 +128,7 @@ export const portfolio: PortfolioData = {
     email: 'abeltezare12@gmail.com',
     phone: '+251 994 333 127',
     resumeUrl: '/cv.pdf',
-    canonicalUrl: 'https://abel-folio-abeltezare12-9604s-projects.vercel.app',
+    canonicalUrl: 'https://abeltezare.me',
     githubUrl: 'https://github.com/AbelTez',
     githubHandle: 'AbelTez',
     linkedinUrl: 'https://www.linkedin.com/in/abel-tezare-52a175321',

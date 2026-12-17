@@ -10,8 +10,8 @@
 - **Phone:** +251 994 333 127
 - **GitHub:** https://github.com/AbelTez
 - **LinkedIn:** https://www.linkedin.com/in/abel-tezare-52a175321
-- **Portfolio:** https://abel-folio-abeltezare12-9604s-projects.vercel.app
-- **Resume PDF:** https://abel-folio-abeltezare12-9604s-projects.vercel.app/cv.pdf
+- **Portfolio:** https://abeltezare.me
+- **Resume PDF:** https://abeltezare.me/cv.pdf
 
 ## Key Verified Metrics
 - **Audio ML Platform:** 500+ hours of audio collected across Amharic, Afan Oromo, and Tigrigna (Leyu Data Collection Platform at Gheero)
