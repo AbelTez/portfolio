@@ -6,7 +6,6 @@ import { FooterContact } from './components/FooterContact';
 import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
 import { SkillsMarquee } from './components/SkillsMarquee';
-import { SkillsSection } from './components/SkillsSection';
 import { SystemsSection } from './components/SystemsSection';
 import { useSmoothScroll } from './hooks/useSmoothScroll';
 
@@ -48,7 +47,6 @@ export function App() {
             <ExperienceSection />
             <SystemsSection />
             <SkillsMarquee />
-            <SkillsSection />
             <EducationSection />
             <FooterContact />
           </main>

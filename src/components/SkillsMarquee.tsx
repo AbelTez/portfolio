@@ -1,14 +1,19 @@
 import { useMemo, type CSSProperties } from 'react';
 import { portfolio } from '../data/portfolio';
 import { BrandIcon } from './BrandIcon';
+import { SectionHeader } from './SectionHeader';
 
 const ROW_COUNT = 3;
 const ROW_DURATIONS = ['78s', '94s', '68s'];
 
 /**
- * Three ribbons of the whole technical stack, rolling forever at slightly
- * different speeds and in alternating directions. Each row's content is
- * rendered twice so the -50% keyframe loops with no visible seam.
+ * The technical skills section: three ribbons of the whole stack, rolling
+ * forever at slightly different speeds and in alternating directions. Each
+ * row's content is rendered twice so the -50% keyframe loops with no seam.
+ *
+ * The ribbons are aria-hidden because they repeat every skill twice; the
+ * sr-only list below carries the same skills once, grouped by domain, so
+ * assistive tech gets a clean reading.
  */
 export function SkillsMarquee() {
   const rows = useMemo(() => {
@@ -22,35 +27,34 @@ export function SkillsMarquee() {
 
   return (
     <section
-      aria-labelledby="stack-ribbon-heading"
+      id="skills"
+      aria-labelledby="skills-heading"
       className="relative py-20 sm:py-24"
     >
-      <h2 id="stack-ribbon-heading" className="sr-only">
-        Technology stack ribbon
-      </h2>
+      <SectionHeader
+        index="03"
+        label="Technical Matrix"
+        title="Technical Skills"
+        subtitle="Core languages, frameworks, data stores and operational tooling used across production APIs, mobile clients and ML pipelines."
+        headingId="skills-heading"
+      />
 
-      <div className="mb-8 flex items-center justify-center gap-3">
-        <span
-          aria-hidden="true"
-          className="h-px w-10 bg-gradient-to-r from-transparent to-[var(--accent-glow)] sm:w-20"
-        />
-        <span className="font-mono text-[11px] font-medium tracking-[0.32em] text-[var(--text-muted)] uppercase">
-          Always Running
-        </span>
-        <span
-          aria-hidden="true"
-          className="h-px w-10 bg-gradient-to-l from-transparent to-[var(--accent-glow)] sm:w-20"
-        />
-      </div>
+      <ul className="sr-only">
+        {portfolio.skills.map((group) => (
+          <li key={group.domain}>
+            {group.domain}: {group.items.join(', ')}
+          </li>
+        ))}
+      </ul>
 
-      <div className="marquee-mask space-y-3.5" aria-hidden="true">
+      <div className="marquee-mask mt-12 space-y-4" aria-hidden="true">
         {rows.map((row, rowIdx) => (
           <div
             key={rowIdx}
             className="marquee-viewport relative overflow-hidden"
           >
             <div
-              className="marquee-track gap-3.5"
+              className="marquee-track gap-4"
               data-direction={rowIdx % 2 === 1 ? 'reverse' : undefined}
               style={
                 {
@@ -59,13 +63,13 @@ export function SkillsMarquee() {
               }
             >
               {[0, 1].map((copy) => (
-                <div key={copy} className="flex shrink-0 gap-3.5 pr-3.5">
+                <div key={copy} className="flex shrink-0 gap-4 pr-4">
                   {row.map((skill) => (
                     <span
                       key={`${copy}-${skill}`}
-                      className="chip inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-xs font-medium whitespace-nowrap text-slate-200"
+                      className="chip inline-flex shrink-0 items-center gap-2.5 rounded-full px-5 py-3 text-sm font-medium whitespace-nowrap text-slate-100"
                     >
-                      <BrandIcon name={skill} className="h-4 w-4" />
+                      <BrandIcon name={skill} className="h-5 w-5" />
                       <span>{skill}</span>
                     </span>
                   ))}
