@@ -19,8 +19,9 @@ interface ScrollStageProps {
   /** Width of the card inside the stage. */
   widthClass?: string;
   /**
-   * Stage height. Comfortably taller than the viewport so a single topic owns
-   * the screen for a long stretch of scrolling before the next one arrives.
+   * Stage height. Roughly one screenful — just enough that cards arrive one at
+   * a time without opening dead gaps between them. Dwell time comes from the
+   * damped scrolling in useSmoothScroll, not from extra distance.
    */
   minHeightClass?: string;
   /** Idle wave motion while the card sits on screen. */
@@ -42,7 +43,7 @@ export function ScrollStage({
   seed,
   children,
   widthClass = 'w-full max-w-3xl',
-  minHeightClass = 'min-h-[135vh]',
+  minHeightClass = 'min-h-[88vh]',
   wave = true,
   counter,
 }: ScrollStageProps) {

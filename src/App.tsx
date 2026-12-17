@@ -8,6 +8,7 @@ import { Navbar } from './components/Navbar';
 import { SkillsMarquee } from './components/SkillsMarquee';
 import { SkillsSection } from './components/SkillsSection';
 import { SystemsSection } from './components/SystemsSection';
+import { useSmoothScroll } from './hooks/useSmoothScroll';
 
 const AmbientField3D = lazy(() =>
   import('./components/AmbientField3D').then((m) => ({
@@ -16,12 +17,21 @@ const AmbientField3D = lazy(() =>
 );
 
 export function App() {
+  useSmoothScroll();
+
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen bg-[var(--bg-deep)] text-[var(--text-ink)]">
         <Suspense fallback={null}>
           <AmbientField3D />
         </Suspense>
+
+        {/* Holds the whole page at the hero's darkness, so the starfield
+            never brightens up behind the lower sections. */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 z-[1] bg-[#080d1a]/62"
+        />
 
         <a
           href="#main-content"
